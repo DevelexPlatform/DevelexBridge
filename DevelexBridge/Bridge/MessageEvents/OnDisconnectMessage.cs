@@ -11,39 +11,40 @@ public partial class BridgeWindow
     private async Task OnDisconnectMessage(WebSocketSession session, WsIncomingDisconnectMessage message)
     {
         var responseTo = "disconnect";
+        var tracker = EyeTracker;
         
-        if (EyeTracker == null || EyeTracker.State == EyeTrackerState.Disconnected)
+        if (tracker == null || tracker.State == EyeTrackerState.Disconnected)
         {
             await WsErrorDeviceNotConnected(responseTo, message.Identifiers);
             return;
         }
         
-        await WsBroadcaster.SendToAll(new WsOutgoingResponseMessage(responseTo, EyeTracker, message.Identifiers, ResponseStatus.Processing));
+        await WsBroadcaster.SendToAll(new WsOutgoingResponseMessage(responseTo, tracker, message.Identifiers, ResponseStatus.Processing));
 
-        if (EyeTracker.State == EyeTrackerState.Started)
+        if (tracker.State == EyeTrackerState.Started)
         {
-            if (!await TryStop(EyeTracker))
-            {
-                return;
-            }
+            await TryStop(tracker);
         }
         
         try
         {
-            var result = await EyeTracker.Disconnect();
+            var result = await tracker.Disconnect();
 
             if (result)
             {
-                await WsBroadcaster.SendToAll(new WsOutgoingResponseMessage(responseTo, EyeTracker, message.Identifiers, ResponseStatus.Resolved));
+                await WsBroadcaster.SendToAll(new WsOutgoingResponseMessage(responseTo, tracker, message.Identifiers, ResponseStatus.Resolved));
             }
         }
         catch (Exception ex)
         {
-            await WsBroadcaster.SendToAll(new WsOutgoingResponseMessage(responseTo, EyeTracker, message.Identifiers, ResponseStatus.Rejected, ex.Message));
+            await WsBroadcaster.SendToAll(new WsOutgoingResponseMessage(responseTo, tracker, message.Identifiers, ResponseStatus.Rejected, ex.Message));
         }
         finally
         {
-            EyeTracker = null;
+            if (EyeTracker == tracker)
+            {
+                EyeTracker = null;
+            }
         }
     }
 }

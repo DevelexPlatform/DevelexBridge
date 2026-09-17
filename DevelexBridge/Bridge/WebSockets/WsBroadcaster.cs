@@ -24,7 +24,10 @@ public static class WsBroadcaster
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine($"Unable to send message: {e.Message}");
+                    if (WsSessionManager.Remove(s))
+                    {
+                        Console.WriteLine($"Unable to send message, dropping client: {e.Message}");
+                    }
                 }
             });
 

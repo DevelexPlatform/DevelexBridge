@@ -23,7 +23,7 @@ public partial class BridgeWindow
                 return;
             }
             
-            if (EyeTracker.State == EyeTrackerState.Connected)
+            if (EyeTracker.State != EyeTrackerState.Disconnected)
             {
                 await WsBroadcaster.SendToAll(new WsOutgoingResponseMessage(responseTo, EyeTracker, message.Identifiers,
                     ResponseStatus.Rejected, "device already connected"));
