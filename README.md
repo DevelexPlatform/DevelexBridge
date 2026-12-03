@@ -1,6 +1,11 @@
-# develex-bridge
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/brand/develex-bridge-lockup-inverse.svg">
+  <img src=".github/brand/develex-bridge-lockup.svg" alt="DeveLex Bridge" height="48">
+</picture>
 
-This is a Python WebSocket bridge between remote eye-tracking devices and the develex-core JavaScript library!
+# DeveLex Bridge
+
+This is a .NET (Windows Forms) WebSocket bridge between remote eye-tracking devices and the develex-core JavaScript library.
 
 ## WebSocket Messages
 

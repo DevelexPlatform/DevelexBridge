@@ -105,7 +105,7 @@ partial class BridgeWindow
         Controls.Add(buttonStartStop);
         Name = "BridgeWindow";
         StartPosition = FormStartPosition.CenterScreen;
-        Text = $"Develex Bridge - {Application.ProductVersion}";
+        Text = $"DeveLex Bridge - {Application.ProductVersion}";
         ResumeLayout(false);
         PerformLayout();
     }

@@ -14,9 +14,15 @@
         <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
         <EnableWindowsTargeting>true</EnableWindowsTargeting>
         <AssemblyName>Bridge-v$(Version)</AssemblyName>
+        <ApplicationIcon>Assets\develex-bridge.ico</ApplicationIcon>
+        <Product>DeveLex Bridge</Product>
+        <AssemblyTitle>DeveLex Bridge</AssemblyTitle>
+        <Company>LICS, Masaryk University</Company>
+        <Copyright>© 2026 Masaryk University, LICS</Copyright>
     </PropertyGroup>
 
     <ItemGroup>
+      <EmbeddedResource Include="Assets\develex-bridge.ico" LogicalName="Bridge.Assets.develex-bridge.ico" />
       <EmbeddedResource Include="EyeTrackers\Libs\ELApi.dll">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </EmbeddedResource>

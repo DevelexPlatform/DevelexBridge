@@ -23,6 +23,9 @@ public partial class BridgeWindow : Form
     public BridgeWindow()
     {
         InitializeComponent();
+
+        using var iconStream = typeof(BridgeWindow).Assembly.GetManifestResourceStream("Bridge.Assets.develex-bridge.ico");
+        if (iconStream != null) Icon = new Icon(iconStream);
         
         Console.SetOut(new RichTextBoxConsole(tbConsoleContainer.InnerTextBox));
     }
@@ -62,7 +65,7 @@ public partial class BridgeWindow : Form
                 {
                     config.AddInMemoryCollection(new Dictionary<string, string>
                     {
-                        { "serverOptions:name", "Develex Bridge Server" },
+                        { "serverOptions:name", "DeveLex Bridge Server" },
                         { "serverOptions:listeners:0:ip", ip[0] },
                         { "serverOptions:listeners:0:port", ip[1] },
                         { "serverOptions:listeners:0:noDelay", "true" },
